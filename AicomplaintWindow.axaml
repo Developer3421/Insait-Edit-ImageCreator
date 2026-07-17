@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Insait_Edit_ImageCreator.AicomplaintWindow"
+        Title="Complaint about AI Content"
+        Width="560" Height="460"
+        MinWidth="400" MinHeight="340"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        CanResize="True"
+        Background="#FF1F1A24"
+        FontFamily="Segoe UI, Arial, Tahoma"
+        UseLayoutRounding="True">
+
+    <Window.Styles>
+        <Style Selector="Button.window-control">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFF0E8F4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.window-control:pointerover">
+            <Setter Property="Background" Value="#20FFDAB0"/>
+        </Style>
+        <Style Selector="Button.window-control.close:pointerover">
+            <Setter Property="Background" Value="#20FFDAB0"/>
+        </Style>
+        <Style Selector="Button.action-btn">
+            <Setter Property="Background" Value="#FF3E3050"/>
+            <Setter Property="Foreground" Value="#FFF0E8F4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#FF5A4A80"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.action-btn:pointerover">
+            <Setter Property="Background" Value="#FF4E3E6A"/>
+        </Style>
+        <Style Selector="Button.action-btn.primary">
+            <Setter Property="Background" Value="#FF8B5CF6"/>
+            <Setter Property="BorderBrush" Value="#FFAB82FF"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.action-btn.primary:pointerover">
+            <Setter Property="Background" Value="#FFA07BFF"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="36,*,Auto">
+
+        <!-- Title bar with window controls -->
+        <Border Grid.Row="0" Background="#FF2D2438"
+                PointerPressed="TitleBar_PointerPressed">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Center" Margin="12,0,0,0">
+                    <TextBlock Text="⚠️" FontSize="14" FontFamily="Segoe UI Emoji"
+                               Foreground="#FFFFC09F" VerticalAlignment="Center"/>
+                    <TextBlock Name="TitleText" Text="Complaint about AI Content"
+                               FontSize="13" FontWeight="SemiBold"
+                               Foreground="#FFFFC09F" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="2" Name="MinimizeButton" Classes="window-control" Padding="0" Click="MinimizeButton_Click">
+                    <Image Source="avares://Insait Edit ImageCreator/Icons/MinButton.png" Width="26" Height="26"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="3" Name="MaximizeButton" Classes="window-control" Padding="0" Click="MaximizeButton_Click">
+                    <Image Source="avares://Insait Edit ImageCreator/Icons/MaxButton.png" Width="26" Height="26"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="4" Name="CloseButton" Classes="window-control close" Padding="0" Click="Close_Click">
+                    <Image Source="avares://Insait Edit ImageCreator/Icons/CloseButton.png" Width="26" Height="26"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Complaint form -->
+        <Border Grid.Row="1" Background="#FF1F1A24"
+                BorderBrush="#FF3E3050" BorderThickness="0,1,0,1">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="20,16,20,0">
+                <TextBlock Grid.Row="0" Name="ComplaintLabel"
+                           Text="Describe your complaint about AI content:"
+                           FontSize="13" Foreground="#FFD0C8E0"
+                           Margin="0,0,0,8"/>
+
+                <ScrollViewer Grid.Row="1" Margin="0,0,0,10">
+                    <TextBox Name="ComplaintTextBox"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             FontSize="13"
+                             Foreground="#FF1F1A24"
+                             Background="#FFF7F2EC"
+                             Padding="10,8"
+                             BorderBrush="#FFB8A6C4"
+                             BorderThickness="1"
+                             CornerRadius="6"
+                             PlaceholderText="Write your feedback or complaint here..."
+                             MinHeight="120"/>
+                </ScrollViewer>
+
+                <TextBlock Name="CopyStatusText" Grid.Row="2"
+                           Text="" FontSize="11" Foreground="#FF7A6E90"
+                           Margin="0,0,0,8"/>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#FF241E30"
+                BorderBrush="#FF3E3050" BorderThickness="0,1,0,0"
+                Padding="16,10">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock Grid.Column="0" Name="FooterText"
+                           Text="Your complaint will be sent to insaitapps@yahoo.com"
+                           FontSize="11" Foreground="#FF7A6E90"
+                           VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Name="CopyBtn" Classes="action-btn"
+                        Margin="0,0,8,0" Click="Copy_Click">
+                    <TextBlock Name="CopyBtnText" Text="📋 Copy"/>
+                </Button>
+                <Button Grid.Column="2" Name="SendBtn" Classes="action-btn primary"
+                        Click="Send_Click">
+                    <TextBlock Name="SendBtnText" Text="📧 Send"/>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

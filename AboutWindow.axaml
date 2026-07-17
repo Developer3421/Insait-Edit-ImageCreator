@@ -1,0 +1,117 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Insait_Edit_ImageCreator.AboutWindow"
+        Title="About Insait Edit ImageCreator"
+        Width="420" Height="300"
+        MinWidth="360" MinHeight="240"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        CanResize="False"
+        Background="#FF1F1A24"
+        FontFamily="Segoe UI, Arial, Tahoma"
+        UseLayoutRounding="True">
+
+    <Window.Styles>
+        <Style Selector="Button.window-control">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFF0E8F4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.window-control:pointerover">
+            <Setter Property="Background" Value="#20FFDAB0"/>
+        </Style>
+        <Style Selector="Button.window-control.close:pointerover">
+            <Setter Property="Background" Value="#20FFDAB0"/>
+        </Style>
+        <Style Selector="Button.action-btn">
+            <Setter Property="Background" Value="#FF3E3050"/>
+            <Setter Property="Foreground" Value="#FFF0E8F4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#FF5A4A80"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.action-btn:pointerover">
+            <Setter Property="Background" Value="#FF4E3E6A"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="36,*">
+
+        <!-- Title bar with window controls -->
+        <Border Grid.Row="0" Background="#FF2D2438"
+                PointerPressed="TitleBar_PointerPressed">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Center" Margin="12,0,0,0">
+                    <TextBlock Text="ℹ️" FontSize="14" FontFamily="Segoe UI Emoji"
+                               Foreground="#FFFFC09F" VerticalAlignment="Center"/>
+                    <TextBlock Name="TitleText" Text="About Insait Edit ImageCreator"
+                               FontSize="13" FontWeight="SemiBold"
+                               Foreground="#FFFFC09F" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="2" Name="MinimizeButton" Classes="window-control" Padding="0" Click="MinimizeButton_Click">
+                    <Image Source="avares://Insait Edit ImageCreator/Icons/MinButton.png" Width="26" Height="26"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="3" Name="CloseButton" Classes="window-control close" Padding="0" Click="Close_Click">
+                    <Image Source="avares://Insait Edit ImageCreator/Icons/CloseButton.png" Width="26" Height="26"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1" Background="#FF1E1E2E"
+                BorderBrush="#FF3D3D4D" BorderThickness="0,0,0,1"
+                CornerRadius="0,0,8,8">
+            <StackPanel Margin="24,16" Spacing="12">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Border Width="48" Height="48" CornerRadius="8"
+                            Background="#FFFAB387">
+                        <TextBlock Text="⚡" FontSize="24"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="#FF1E1E2E"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Name="AppNameText"
+                                   Text="Insait Edit ImageCreator"
+                                   FontSize="20" FontWeight="Bold"
+                                   Foreground="#FFFAB387"/>
+                        <TextBlock Name="AppSubtitleText"
+                                   Text="AXAML image creator"
+                                   FontSize="13" Foreground="#FF9399B2"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Name="VersionText" Text="Version 1.0.1"
+                           FontSize="13" Foreground="#FFCDD6F4"/>
+
+                <TextBlock Name="DescriptionText"
+                           Text="A modern, lightweight AXAML image creator built with Avalonia UI."
+                           FontSize="12" Foreground="#FF9399B2"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Name="CopyrightText" Text="© 2026 Insait Edit ImageCreator"
+                           FontSize="11" Foreground="#FF9399B2"
+                           Margin="0,8,0,0"/>
+
+                <Button Name="CloseBtn" Classes="action-btn"
+                        HorizontalAlignment="Center" Width="120"
+                        Margin="0,4,0,0"
+                        Click="Close_Click">
+                    <TextBlock Name="CloseBtnText" Text="Close"/>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

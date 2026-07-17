@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Insait_Edit_ImageCreator.Controls.DiagnosticMatrixPanel">
+    <Border Padding="10,8" BorderBrush="#223A5078" BorderThickness="0,0,0,1" Background="#101A1530">
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="8" ColumnSpacing="12">
+            <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="8">
+                <Border Grid.Column="0" Background="#1FF38BA8" BorderBrush="#55F38BA8" BorderThickness="1" CornerRadius="6" Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Errors" FontSize="10" Foreground="#88F38BA8"/>
+                        <TextBlock Name="ErrorsValueText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#FFF38BA8"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="#1FF5A623" BorderBrush="#55F5A623" BorderThickness="1" CornerRadius="6" Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Warnings" FontSize="10" Foreground="#88F5A623"/>
+                        <TextBlock Name="WarningsValueText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#FFF5A623"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="#1F89B4FA" BorderBrush="#5589B4FA" BorderThickness="1" CornerRadius="6" Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Info" FontSize="10" Foreground="#8889B4FA"/>
+                        <TextBlock Name="InfoValueText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#FF89B4FA"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Background="#1FA6E3A1" BorderBrush="#55A6E3A1" BorderThickness="1" CornerRadius="6" Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Hints" FontSize="10" Foreground="#88A6E3A1"/>
+                        <TextBlock Name="HintsValueText" Text="0" FontSize="12" FontWeight="Bold" Foreground="#FFA6E3A1"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Grid.Column="4" Name="MatrixSummaryText" Text="No diagnostics yet." VerticalAlignment="Center" Foreground="#FF9E90B0" FontSize="11" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+
+            <Border Grid.Row="1" Grid.Column="0" Background="#141E1838" BorderBrush="#224FC3F7" BorderThickness="1" CornerRadius="6" Padding="8,6">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Most affected file" FontSize="10" Foreground="#FF9E90B0"/>
+                    <TextBlock Name="TopFileText" Text="—" FontSize="11" Foreground="#FFF0E8F4" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Background="#141E1838" BorderBrush="#22CBA6F7" BorderThickness="1" CornerRadius="6" Padding="8,6">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Most frequent code" FontSize="10" Foreground="#FF9E90B0"/>
+                    <TextBlock Name="TopCodeText" Text="—" FontSize="11" Foreground="#FFF0E8F4" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
+

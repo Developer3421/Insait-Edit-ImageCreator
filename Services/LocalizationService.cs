@@ -1,0 +1,229 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Markup.Xaml.Styling;
+
+namespace Insait_Edit_ImageCreator.Services;
+
+/// <summary>
+/// Localization service supporting English, Ukrainian, German, Russian and Turkish.
+/// Reads translations from AXAML ResourceDictionary files in "Interface Localization/" folder.
+/// </summary>
+public static class LocalizationService
+{
+    public enum AppLanguage { English, Ukrainian, German, Russian, Turkish }
+
+    private static AppLanguage _currentLanguage = AppLanguage.English;
+    private static ResourceInclude? _currentDictionary;
+
+    private const string CustomLangSettingKey = "custom_language";
+
+    public static AppLanguage CurrentLanguage
+    {
+        get => _currentLanguage;
+        set
+        {
+            if (_currentLanguage == value && GitHubCopilotService.LoadedLanguageName == null) return;
+            _currentLanguage = value;
+            LoadLanguageDictionary(value);
+            // User explicitly chose a standard language — clear the custom language choice
+            SaveCustomLanguageName(null);
+            // Persist the chosen language so it is restored on next launch
+            SettingsDbService.SaveLanguage(value);
+            LanguageChanged?.Invoke(null, EventArgs.Empty);
+        }
+    }
+
+    public static event EventHandler? LanguageChanged;
+
+    /// <summary>
+    /// Fires <see cref="LanguageChanged"/> from outside the class.
+    /// Call this after injecting custom translation keys into Application.Current.Resources.
+    /// </summary>
+    public static void NotifyLanguageChanged()
+        => LanguageChanged?.Invoke(null, EventArgs.Empty);
+
+    /// <summary>
+    /// Initialize localization by loading the saved language from the encrypted database.
+    /// Falls back to English if the database is missing, corrupted, or returns no value.
+    /// Call this once from App.OnFrameworkInitializationCompleted or similar.
+    /// </summary>
+    public static void Initialize()
+    {
+        // Try to restore previously saved language; fall back to English on any error
+        try
+        {
+            var saved = SettingsDbService.LoadLanguage();
+            if (saved.HasValue)
+                _currentLanguage = saved.Value;
+            else
+                _currentLanguage = AppLanguage.English;
+        }
+        catch
+        {
+            _currentLanguage = AppLanguage.English;
+        }
+
+        LoadLanguageDictionary(_currentLanguage);
+
+        // Try to restore the last selected custom language (if any)
+        try
+        {
+            var savedCustom = SettingsDbService.LoadSetting(CustomLangSettingKey);
+            if (!string.IsNullOrEmpty(savedCustom))
+            {
+                if (GitHubCopilotService.DictionaryExists(savedCustom))
+                {
+                    GitHubCopilotService.LoadCustomDictionary(savedCustom);
+                    // Persist the choice again so SaveCustomLanguage stays in sync
+                }
+                else
+                {
+                    // File was deleted — clear the setting and stay on the standard language
+                    SettingsDbService.SaveSetting(CustomLangSettingKey, "");
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[Localization] Custom language '{savedCustom}' not found, falling back to {_currentLanguage}");
+                }
+            }
+        }
+        catch
+        {
+            // Non-fatal — just stay on the standard language
+        }
+    }
+
+    /// <summary>
+    /// Get a localized string by key from the currently loaded AXAML resource dictionary.
+    /// Falls back to the key itself if not found.
+    /// </summary>
+    public static string Get(string key)
+    {
+        var app = Application.Current;
+        if (app != null && app.Resources.TryGetResource(key, null, out var val) && val is string s)
+        {
+            return s;
+        }
+        return key;
+    }
+
+    /// <summary>
+    /// Persists the name of the active custom language so it can be restored on next launch.
+    /// Pass <c>null</c> or empty string to clear.
+    /// </summary>
+    public static void SaveCustomLanguageName(string? name)
+    {
+        try
+        {
+            SettingsDbService.SaveSetting(CustomLangSettingKey, name ?? "");
+        }
+        catch
+        {
+            // Non-fatal
+        }
+    }
+
+    /// <summary>
+    /// Load the AXAML resource dictionary for the given language into Application.Current.Resources.
+    /// </summary>
+    private static void LoadLanguageDictionary(AppLanguage language)
+    {
+        var app = Application.Current;
+        if (app == null) return;
+
+        // Clear any custom (user-created) dictionary overrides so they don't
+        // shadow the standard language being loaded.
+        GitHubCopilotService.UnloadCustomDictionary();
+
+
+        var fileName = language switch
+        {
+            AppLanguage.Ukrainian => "Ukrainian",
+            AppLanguage.German    => "German",
+            AppLanguage.Russian   => "Russian",
+            AppLanguage.Turkish   => "Turkish",
+            _                     => "English",
+        };
+
+        try
+        {
+            var assemblyName = Uri.EscapeDataString(typeof(LocalizationService).Assembly.GetName().Name ?? "Insait Edit ImageCreator");
+
+            // Remove previously loaded localization dictionary
+            if (_currentDictionary != null)
+            {
+                app.Resources.MergedDictionaries.Remove(_currentDictionary);
+                _currentDictionary = null;
+            }
+
+            // Create and add the new resource dictionary
+            var uri = new Uri($"avares://{assemblyName}/Interface%20Localization/{fileName}.axaml");
+            var newDict = new ResourceInclude(uri) { Source = uri };
+            app.Resources.MergedDictionaries.Add(newDict);
+            _currentDictionary = newDict;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Localization] Failed to load {fileName}.axaml: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Overwrites Interface Localization/English.axaml with the current embedded resource version.
+    /// Call this after updating the embedded English.axaml to sync the on-disk file.
+    /// </summary>
+    public static async Task ExportCurrentEnglishToDiskAsync()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var name = assembly.GetName().Name ?? "Insait_Edit_ImageCreator";
+
+        // Try multiple possible embedded resource name formats
+        Stream? stream = null;
+        var possibleNames = new[]
+        {
+            $"{name}.Interface Localization.English.axaml",
+            $"{name}.Interface_Localization.English.axaml",
+            $"{name}.Interface%20Localization.English.axaml"
+        };
+
+        foreach (var resName in possibleNames)
+        {
+            stream = assembly.GetManifestResourceStream(resName);
+            if (stream != null) break;
+        }
+
+        if (stream == null)
+        {
+            System.Diagnostics.Debug.WriteLine("[Localization] English.axaml resource not found.");
+            return;
+        }
+
+        using (stream)
+        {
+            var targetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Interface Localization");
+            Directory.CreateDirectory(targetDir);
+            var targetPath = Path.Combine(targetDir, "English.axaml");
+
+            using var fs = new FileStream(targetPath, FileMode.Create, FileAccess.Write);
+            await stream.CopyToAsync(fs);
+        }
+    }
+
+    /// <summary>
+    /// Copies a user-provided AXAML file to Interface Localization/English.axaml,
+    /// replacing the existing English localization dictionary.
+    /// </summary>
+    public static async Task UpdateEnglishFromFileAsync(string sourcePath)
+    {
+        if (!File.Exists(sourcePath))
+            throw new FileNotFoundException("Source English AXAML file not found.", sourcePath);
+
+        var targetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Interface Localization");
+        Directory.CreateDirectory(targetDir);
+        var targetPath = Path.Combine(targetDir, "English.axaml");
+
+        var content = await File.ReadAllTextAsync(sourcePath);
+        await File.WriteAllTextAsync(targetPath, content);
+    }
+}

@@ -1,0 +1,291 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Insait_Edit_ImageCreator"
+        d:DesignWidth="740" d:DesignHeight="700"
+        x:Class="Insait_Edit_ImageCreator.NewProjectWindow"
+        Title="New Project"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        Width="740"
+        Height="700"
+        CanResize="False"
+        FontFamily="Segoe UI, Arial, Tahoma">
+
+    <Window.Resources>
+        <!-- Modern dark theme with purple-pink accent -->
+        <Color x:Key="BgPrimary">#FF1A1520</Color>
+        <Color x:Key="BgSecondary">#FF231E2A</Color>
+        <Color x:Key="BgTertiary">#FF2D2636</Color>
+        <Color x:Key="BgHover">#FF3A3244</Color>
+        <Color x:Key="BorderColor">#FF3E3050</Color>
+        <Color x:Key="TextPrimary">#FFE8DFF0</Color>
+        <Color x:Key="TextSecondary">#FFA89BBA</Color>
+        <Color x:Key="TextMuted">#FF6E6080</Color>
+        <!-- Vibrant accent colors -->
+        <Color x:Key="AccentOrange">#FFFFB86C</Color>
+        <Color x:Key="AccentPurple">#FFBD93F9</Color>
+        <Color x:Key="AccentGreen">#FF50FA7B</Color>
+        <Color x:Key="AccentPink">#FFFF79C6</Color>
+        <Color x:Key="AccentCyan">#FF8BE9FD</Color>
+
+        <SolidColorBrush x:Key="BgPrimaryBrush" Color="{StaticResource BgPrimary}"/>
+        <SolidColorBrush x:Key="BgSecondaryBrush" Color="{StaticResource BgSecondary}"/>
+        <SolidColorBrush x:Key="BgTertiaryBrush" Color="{StaticResource BgTertiary}"/>
+        <SolidColorBrush x:Key="BgHoverBrush" Color="{StaticResource BgHover}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}"/>
+        <SolidColorBrush x:Key="AccentOrangeBrush" Color="{StaticResource AccentOrange}"/>
+        <SolidColorBrush x:Key="AccentPurpleBrush" Color="{StaticResource AccentPurple}"/>
+        <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}"/>
+        <SolidColorBrush x:Key="AccentPinkBrush" Color="{StaticResource AccentPink}"/>
+        <SolidColorBrush x:Key="AccentCyanBrush" Color="{StaticResource AccentCyan}"/>
+    </Window.Resources>
+
+    <Window.Styles>
+        <!-- Window Control Buttons -->
+        <Style Selector="Button.window-control">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.window-control:pointerover">
+            <Setter Property="Background" Value="#30FFFFFF"/>
+        </Style>
+        <Style Selector="Button.window-control.close:pointerover">
+            <Setter Property="Background" Value="#40FF5555"/>
+        </Style>
+
+        <!-- Template Button Cards -->
+        <Style Selector="Button.template-btn">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.template-btn:pointerover">
+            <Setter Property="Background" Value="{StaticResource BgHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPurpleBrush}"/>
+        </Style>
+        <Style Selector="Button.template-btn.selected">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Background" Value="{StaticResource BgHoverBrush}"/>
+        </Style>
+
+        <!-- TextBox Styles -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#25FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="SelectionForegroundBrush" Value="#FF1A1520"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#25FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#35FFFFFF"/>
+        </Style>
+
+        <!-- Primary Button (Create) -->
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Foreground" Value="#FF1A1520"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="24,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.primary-btn:pointerover">
+            <Setter Property="Background" Value="#FFFFD4B8"/>
+        </Style>
+        <Style Selector="Button.primary-btn:disabled">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+        </Style>
+
+        <!-- Secondary Button (Cancel/Browse) -->
+        <Style Selector="Button.secondary-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.secondary-btn:pointerover">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+        </Style>
+
+        <!-- RadioButton Style -->
+        <Style Selector="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="RadioButton:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+        </Style>
+
+        <!-- CheckBox Style -->
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Emoji icons style -->
+        <Style Selector="Button.template-btn TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI Emoji, Segoe UI, Arial"/>
+        </Style>
+    </Window.Styles>
+
+    <Window.Background>
+        <SolidColorBrush Color="{StaticResource BgPrimary}"/>
+    </Window.Background>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+        <Grid RowDefinitions="40,*,Auto">
+            
+            <!-- Title Bar - Gray -->
+            <Grid Grid.Row="0" Background="#FF3C3C3C">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Panel Grid.Column="0" Background="Transparent" PointerPressed="TitleBar_PointerPressed">
+                        <TextBlock Name="TitleBarText" Text="New Project" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{StaticResource AccentOrangeBrush}"
+                                   VerticalAlignment="Center" Margin="16,0"/>
+                    </Panel>
+                    <Button Grid.Column="1" Classes="window-control close" Click="CloseButton_Click">
+                        <Image Source="avares://Insait Edit ImageCreator/Icons/CloseButton.png" Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </Grid>
+            </Grid>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" Padding="24">
+                <StackPanel Spacing="24">
+                    
+                     <!-- Image Project Info -->
+                     <StackPanel Spacing="12">
+                         <TextBlock Name="SelectTemplateText" Text="Create Image Project" FontSize="14" FontWeight="SemiBold"
+                                    Foreground="{StaticResource TextPrimaryBrush}"/>
+
+                         <Border Background="{StaticResource BgTertiaryBrush}"
+                                 BorderBrush="{StaticResource AccentOrangeBrush}"
+                                 BorderThickness="1"
+                                 CornerRadius="10"
+                                 Padding="20,16"
+                                 HorizontalAlignment="Left">
+                             <StackPanel Orientation="Horizontal" Spacing="16">
+                                 <Border Width="56" Height="56" CornerRadius="12"
+                                         Background="#30FFB86C">
+                                     <TextBlock Text="🖼️" FontSize="28"
+                                                FontFamily="Segoe UI Emoji, Segoe UI"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"/>
+                                 </Border>
+                                 <StackPanel VerticalAlignment="Center" Spacing="4">
+                                     <TextBlock Text="Image Project" FontSize="15" FontWeight="SemiBold"
+                                                Foreground="{StaticResource TextPrimaryBrush}"/>
+                                     <TextBlock Text="AXAML image creator project with Top, Middle, and Bottom layers"
+                                                FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"
+                                                MaxWidth="300" TextWrapping="Wrap"/>
+                                 </StackPanel>
+                             </StackPanel>
+                         </Border>
+                     </StackPanel>
+                     
+                     <!-- Project Settings -->
+                            <StackPanel Spacing="16" Margin="0,8,0,0">
+                                <TextBlock Name="ConfigureText" Text="Configure image project" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto"
+                                      RowSpacing="12" ColumnSpacing="16">
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Name="ProjectNameLabel" Text="Project name"
+                                               VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <TextBox Grid.Row="0" Grid.Column="1" Name="ProjectNameBox" 
+                                             Text="MyImageProject"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Name="LocationLabel" Text="Location"
+                                               VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto">
+                                        <TextBox Name="LocationBox" Text="" Margin="0,0,8,0"/>
+                                        <Button Grid.Column="1" Name="BrowseButton" Classes="secondary-btn" Content="Browse..."
+                                                Click="BrowseLocation_Click"/>
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Git Option -->
+                                <StackPanel Spacing="8" Margin="0,4,0,0">
+                                    <CheckBox Name="CreateGitRepo" IsChecked="True"
+                                              Foreground="{StaticResource TextPrimaryBrush}">
+                                        <TextBlock Name="CreateGitRepoText" Text="Create Git repository"/>
+                                    </CheckBox>
+                                </StackPanel>
+                            </StackPanel>
+                         
+                     </StackPanel>
+                
+            </ScrollViewer>
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="{StaticResource BgSecondaryBrush}" Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <TextBlock Grid.Column="0" Name="ProjectPathPreview" FontSize="11"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Button Grid.Column="1" Name="CancelButton" Classes="secondary-btn" Content="Cancel" 
+                            Margin="0,0,12,0" Click="Cancel_Click"/>
+                    <Button Grid.Column="2" Name="CreateButton" Classes="primary-btn" Content="Create" 
+                            Click="Create_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
+

@@ -1,0 +1,224 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="450"
+        x:Class="Insait_Edit_ImageCreator.AddNewItemWindow"
+        Title="Create Image Asset"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None"
+        Width="760"
+        Height="640"
+        CanResize="False"
+        FontFamily="Segoe UI, Arial, Tahoma">
+
+    <Window.Resources>
+        <Color x:Key="BgPrimary">#FF1F1A24</Color>
+        <Color x:Key="BgSecondary">#FF2A2230</Color>
+        <Color x:Key="BgTertiary">#FF352840</Color>
+        <Color x:Key="BorderColor">#FF3E3050</Color>
+        <Color x:Key="TextPrimary">#FFF0E8F4</Color>
+        <Color x:Key="TextSecondary">#FF9E90B0</Color>
+        <Color x:Key="AccentOrange">#FFFFC09F</Color>
+        <Color x:Key="ErrorColor">#FFFF8B8B</Color>
+
+        <SolidColorBrush x:Key="BgSecondaryBrush" Color="{StaticResource BgSecondary}"/>
+        <SolidColorBrush x:Key="BgTertiaryBrush" Color="{StaticResource BgTertiary}"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+        <SolidColorBrush x:Key="AccentOrangeBrush" Color="{StaticResource AccentOrange}"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="Button.window-control">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.window-control:pointerover">
+            <Setter Property="Background" Value="#30FFFFFF"/>
+        </Style>
+        <Style Selector="Button.window-control.close:pointerover">
+            <Setter Property="Background" Value="#40FFFFFF"/>
+        </Style>
+
+        <Style Selector="Button.item-btn">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="Button.item-btn:pointerover">
+            <Setter Property="Background" Value="#FF3E3050"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}"/>
+        </Style>
+        <Style Selector="Button.item-btn.selected">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Background" Value="#FF3E3050"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#FFF7F2EC"/>
+            <Setter Property="Foreground" Value="#FF1F1A24"/>
+            <Setter Property="BorderBrush" Value="#FFB8A6C4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="SelectionBrush" Value="#66E9C9B8"/>
+            <Setter Property="SelectionForegroundBrush" Value="#FF1F1A24"/>
+            <Setter Property="CaretBrush" Value="#FF6C2FA0"/>
+        </Style>
+        <Style Selector="TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#FFF7F2EC"/>
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}"/>
+        </Style>
+
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="{StaticResource AccentOrangeBrush}"/>
+            <Setter Property="Foreground" Value="#FF1F1A24"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.primary-btn:pointerover">
+            <Setter Property="Background" Value="#FFFFD4B8"/>
+        </Style>
+
+        <Style Selector="Button.secondary-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.secondary-btn:pointerover">
+            <Setter Property="Background" Value="{StaticResource BgTertiaryBrush}"/>
+        </Style>
+    </Window.Styles>
+
+    <Window.Background>
+        <SolidColorBrush Color="{StaticResource BgPrimary}"/>
+    </Window.Background>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+        <Grid RowDefinitions="40,*,Auto">
+            <Grid Grid.Row="0" Background="#FF3C3C3C">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Panel Grid.Column="0" Background="Transparent" PointerPressed="TitleBar_PointerPressed">
+                        <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center" Spacing="8">
+                            <TextBlock Text="🖼️" FontSize="14"/>
+                            <TextBlock Name="TitleBarText" Text="Create Image Asset" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentOrangeBrush}"/>
+                        </StackPanel>
+                    </Panel>
+                    <Button Grid.Column="1" Classes="window-control close" Click="CloseButton_Click">
+                        <Image Source="avares://Insait Edit ImageCreator/Icons/CloseButton.png" Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="260,*">
+                <Border Grid.Column="0" Background="{StaticResource BgSecondaryBrush}" Padding="10">
+                    <ScrollViewer>
+                        <StackPanel Spacing="6">
+                            <TextBlock Name="ProjectFilesHeader" Text="Image project files" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="8,4,0,4"/>
+                            <Button Classes="item-btn selected" Name="ProjectBundleItem" Tag="imageproject" Click="ItemType_Click" Content="🧱 Full image project"/>
+                            <Button Classes="item-btn" Name="MainImageItem" Tag="imagemain" Click="ItemType_Click" Content="🪟 Main composition"/>
+                            <Button Classes="item-btn" Name="TopPartItem" Tag="imagetop" Click="ItemType_Click" Content="🔺 Top part"/>
+                            <Button Classes="item-btn" Name="MiddlePartItem" Tag="imagemiddle" Click="ItemType_Click" Content="🔵 Middle part"/>
+                            <Button Classes="item-btn" Name="BottomPartItem" Tag="imagebottom" Click="ItemType_Click" Content="🔻 Bottom part"/>
+
+                            <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,8"/>
+
+                            <TextBlock Name="VisualAssetsHeader" Text="Visual assets" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="8,4,0,4"/>
+                            <Button Classes="item-btn" Name="StandaloneIconItem" Tag="imageaxaml" Click="ItemType_Click" Content="🎯 Standalone icon (.axaml)"/>
+                            <Button Classes="item-btn" Name="VisualFragmentItem" Tag="fragment" Click="ItemType_Click" Content="🧩 Visual fragment (.axaml)"/>
+
+                            <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,8"/>
+
+                            <TextBlock Name="SupportingFilesHeader" Text="Supporting files" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="8,4,0,4"/>
+                            <Button Classes="item-btn" Name="JsonItem" Tag="json" Click="ItemType_Click" Content="🧾 JSON file"/>
+                            <Button Classes="item-btn" Name="MarkdownItem" Tag="markdown" Click="ItemType_Click" Content="📝 Markdown notes"/>
+                            <Button Classes="item-btn" Name="TextItem" Tag="text" Click="ItemType_Click" Content="📄 Text file"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="20" Spacing="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Name="NameLabel" Text="Name" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBox Name="ItemNameBox" Text="NewIcon" TextChanged="ItemName_Changed"/>
+                    </StackPanel>
+
+                    <StackPanel Name="SizePanel" Spacing="6">
+                        <TextBlock Name="SizeLabel" Text="Canvas size" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBox Name="SizeBox" Text="512" TextChanged="SizeBox_TextChanged"/>
+                        <TextBlock Name="SizeHelpText" Text="Canvas size in pixels for generated AXAML templates."
+                                   FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Name="CompanionPartsPanel" Spacing="8">
+                        <CheckBox Name="CompanionPartsCheck" IsChecked="True"
+                                  IsCheckedChanged="CompanionPartsChanged"
+                                  Foreground="{StaticResource TextPrimaryBrush}">
+                            <TextBlock Name="CompanionPartsText" Text="Also create Top / Middle / Bottom parts"/>
+                        </CheckBox>
+                    </StackPanel>
+
+                    <Border Background="{StaticResource BgTertiaryBrush}" CornerRadius="6" Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Name="DescriptionLabel" Text="Description" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Name="DescriptionText" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{StaticResource BgTertiaryBrush}" CornerRadius="6" Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Name="PreviewLabel" Text="Preview" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Name="FilePreviewText" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}"
+                                       TextWrapping="Wrap"/>
+                            <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,4"/>
+                            <TextBlock Name="LocationLabel" Text="Location:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Name="LocationPreviewText" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Name="ValidationText" IsVisible="False" Foreground="{StaticResource ErrorBrush}"
+                               FontSize="11" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="2" Background="{StaticResource BgSecondaryBrush}" Padding="24,16">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <Button Grid.Column="1" Name="CancelButton" Classes="secondary-btn" Content="Cancel"
+                            Margin="0,0,12,0" Click="Cancel_Click"/>
+                    <Button Grid.Column="2" Name="CreateButton" Classes="primary-btn" Content="Create"
+                            Click="Create_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,131 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <ApplicationIcon>Icons\AppIcon-_1_.ico</ApplicationIcon>
+        <RootNamespace>Insait_Edit_ImageCreator</RootNamespace>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Version>1.0.1</Version>
+        <FileVersion>1.0.1.0</FileVersion>
+        <InformationalVersion>1.0.1</InformationalVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+    </PropertyGroup>
+
+  
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.0.3" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.0.3" />
+        <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.0.3" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.3" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.3" />
+        <PackageReference Include="LiteDB" Version="6.0.0-prerelease.77" />
+        <PackageReference Include="Octokit" Version="14.0.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.3.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="5.3.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Features" Version="5.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100-preview.4.26230.115">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.3.0" />
+        <PackageReference Include="System.Drawing.Common" Version="11.0.0-preview.4.26230.115" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Insait Code Editor\" />
+      <Folder Include="ViewModels\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="Controls\NuGetPanelControl.axaml.cs" />
+      <AvaloniaXaml Remove="Controls\NuGetPanelControl.axaml" />
+      <AvaloniaXaml Update="ImageEditorWindow.axaml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AvaloniaXaml>
+    </ItemGroup>
+
+    <!-- Amber Fluent Editor — власний редактор коду з Roslyn Classification -->
+    
+    <!-- InsaitEditor — повноцінний редактор коду (Insait Code Editor) -->
+    <ItemGroup>
+     
+      <Compile Update="Insait Code Editor\InsaitEditor.axaml.cs">
+        <DependentUpon>InsaitEditor.axaml</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+    
+    <ItemGroup>
+      <None Remove="Icons\MaxButton.png" />
+      <AvaloniaResource Include="Icons\MaxButton.png">
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </AvaloniaResource>
+      <None Remove="Icons\MinButton.png" />
+      <AvaloniaResource Include="Icons\MinButton.png">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </AvaloniaResource>
+      <None Remove="Icons\CloseButton.png" />
+      <None Remove="Icons\AppIconIDE.png" />
+      <AvaloniaResource Include="Icons\AppIconIDE.png">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </AvaloniaResource>
+      <None Remove="Icons\AppIconIDE.ico" />
+      <AvaloniaResource Include="Icons\AppIconIDE.ico">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </AvaloniaResource>
+      <None Remove="Icons\AppIcon-_1_.ico" />
+      <AvaloniaResource Include="Icons\AppIcon-_1_.ico">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AvaloniaResource>
+      <None Remove="Icons\AppIcon (1).png" />
+      <AvaloniaResource Include="Icons\AppIcon (1).png">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AvaloniaResource>
+
+    </ItemGroup>
+    <ItemGroup>
+      <Compile Update="MainWindow.Methods.cs">
+        <DependentUpon>MenuWindow.axaml</DependentUpon>
+      </Compile>
+      <Compile Update="Controls\ConfirmDialog.axaml.cs">
+        <DependentUpon>ConfirmDialog.axaml</DependentUpon>
+      </Compile>
+      <Compile Update="PreviewErrorWindow.axaml.cs">
+        <DependentUpon>PreviewErrorWindow.axaml</DependentUpon>
+      </Compile>
+      <Compile Update="AxamlLiveHost.axaml.cs">
+        <DependentUpon>AxamlLiveHost.axaml</DependentUpon>
+      </Compile>
+
+      <Compile Update="Terminal\InsaitTerminalPanel.axaml.cs">
+        <DependentUpon>InsaitTerminalPanel.axaml</DependentUpon>
+      </Compile>
+    </ItemGroup>
+    <ItemGroup>
+      <AvaloniaResource Include="Icons\CloseButton.png">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AvaloniaResource>
+    </ItemGroup>
+</Project>

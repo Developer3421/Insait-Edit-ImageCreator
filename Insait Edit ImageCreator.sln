@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Insait Edit ImageCreator", "Insait Edit ImageCreator.csproj", "{5AC7D954-0572-9475-5000-28F489392F32}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5AC7D954-0572-9475-5000-28F489392F32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AC7D954-0572-9475-5000-28F489392F32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AC7D954-0572-9475-5000-28F489392F32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AC7D954-0572-9475-5000-28F489392F32}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0BB543E6-7584-4303-9558-D86C33F5FA6D}
+	EndGlobalSection
+EndGlobal
